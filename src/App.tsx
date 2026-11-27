@@ -68,18 +68,17 @@ export default function App() {
             background: color,
             margin: "16px 0 8px",
           }}
-        >
-          <p>Selected color: {color}</p>
+        />
+        <p>Selected color: {color}</p>
 
-          {BOX_COLORS.map((c) => (
-            <ColorButton
-              key={c}
-              color={c}
-              selected={c === color}
-              onPick={setColor}
-            />
-          ))}
-        </div>
+        {BOX_COLORS.map((c) => (
+          <ColorButton
+            key={c}
+            color={c}
+            selected={c === color}
+            onPick={setColor}
+          />
+        ))}
         <div style={{ marginTop: 24 }}>
           <Panel title="What I've learned">
             {TOPICS.map((topic) => (
