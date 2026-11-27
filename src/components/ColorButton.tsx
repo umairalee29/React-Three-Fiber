@@ -1,7 +1,9 @@
+import type { BoxColor } from "../color";
+
 interface ColorButtonProps {
-  color: string;
+  color: BoxColor;
   selected: boolean;
-  onPick: (color: string) => void;
+  onPick: (color: BoxColor) => void;
 }
 
 export function ColorButton({ color, selected, onPick }: ColorButtonProps) {

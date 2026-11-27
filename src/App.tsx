@@ -3,8 +3,41 @@ import { Header } from "./components/Header";
 import { InfoCard } from "./components/InfoCard";
 import { Panel } from "./components/Panel";
 import { ColorButton } from "./components/ColorButton";
+import { BOX_COLORS, type BoxColor } from "./color";
 
-type BoxColor = "orange" | "hotpink" | "royalblue";
+interface LearnedTopic {
+  id: string;
+  title: string;
+  description: string;
+  done: boolean;
+}
+
+const TOPICS: LearnedTopic[] = [
+  {
+    id: "components",
+    title: "Components",
+    description: "A function that returns JSX.",
+    done: true,
+  },
+  {
+    id: "props",
+    title: "Props",
+    description: "Inputs passed from a parent component.",
+    done: true,
+  },
+  {
+    id: "state",
+    title: "State",
+    description: "Data that changes, so React redraws the screen.",
+    done: true,
+  },
+  {
+    id: "lists",
+    title: "Lists",
+    description: "Build UI from an array with map and key.",
+    done: true,
+  },
+];
 
 export default function App() {
   const lessonNumber = 1;
@@ -38,39 +71,27 @@ export default function App() {
         >
           <p>Selected color: {color}</p>
 
-          <ColorButton
-            color="orange"
-            selected={color === "orange"}
-            onPick={(c) => setColor(c as BoxColor)}
-          />
-          <ColorButton
-            color="hotpink"
-            selected={color === "hotpink"}
-            onPick={(c) => setColor(c as BoxColor)}
-          />
-          <ColorButton
-            color="royalblue"
-            selected={color === "royalblue"}
-            onPick={(c) => setColor(c as BoxColor)}
-          />
+          {BOX_COLORS.map((c) => (
+            <ColorButton
+              key={c}
+              color={c}
+              selected={c === color}
+              onPick={setColor}
+            />
+          ))}
         </div>
-        <Panel title="What I've learned">
-          <InfoCard
-            title="Components"
-            description="A funtion that returns JSX"
-            done={true}
-          ></InfoCard>
-          <InfoCard
-            title="Props"
-            description="Input passed from a parent component."
-            done
-          ></InfoCard>
-          <InfoCard
-            title="State"
-            description="Data that changes, so React redraws the screen."
-            done={true}
-          ></InfoCard>
-        </Panel>
+        <div style={{ marginTop: 24 }}>
+          <Panel title="What I've learned">
+            {TOPICS.map((topic) => (
+              <InfoCard
+                key={topic.id}
+                title={topic.title}
+                description={topic.description}
+                done={topic.done}
+              ></InfoCard>
+            ))}
+          </Panel>
+        </div>
       </main>
     </>
   );
