@@ -35,6 +35,11 @@ export function BoxScene({ color, isBig }: BoxSceneProps) {
           <meshStandardMaterial color={color} />
         </mesh>
 
+        <mesh position={[1.5, 0.5, 0]} castShadow>
+          <sphereGeometry args={[0.5, 32, 32]} />
+          <meshStandardMaterial color={color} />
+        </mesh>
+
         <OrbitControls
           makeDefault
           target0={[0, 0.5, 0]}
