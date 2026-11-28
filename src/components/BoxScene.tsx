@@ -27,20 +27,9 @@ export function BoxScene({ color, isBig }: BoxSceneProps) {
 
         <Floor />
 
-        {/* <mesh
-          position={[0, isBig ? 0.75 : 0.5, 0]}
-          scale={isBig ? 1.5 : 1}
-          castShadow
-        >
-          <boxGeometry args={[1, 1, 1]} />
-          <meshStandardMaterial color={color} />
-        </mesh> */}
-        <ColorBox color={color} isBig={isBig} />
-
-        <mesh position={[1.5, 0.5, 0]} castShadow>
-          <sphereGeometry args={[0.5, 32, 32]} />
-          <meshStandardMaterial color={color} />
-        </mesh>
+        <ColorBox x={-1.5} color={color} isBig={isBig} />
+        <ColorBox x={0} color={color} isBig={isBig} />
+        <ColorBox x={1.5} color={color} isBig={isBig} />
 
         <OrbitControls
           makeDefault
