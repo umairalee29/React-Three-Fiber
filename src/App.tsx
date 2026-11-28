@@ -4,6 +4,7 @@ import { InfoCard } from "./components/InfoCard";
 import { Panel } from "./components/Panel";
 import { ColorButton } from "./components/ColorButton";
 import { BOX_COLORS, type BoxColor } from "./color";
+import { BoxScene } from "./components/BoxScene";
 
 interface LearnedTopic {
   id: string;
@@ -79,6 +80,7 @@ export default function App() {
             onPick={setColor}
           />
         ))}
+        <BoxScene />
         <div style={{ marginTop: 24 }}>
           <Panel title="What I've learned">
             {TOPICS.map((topic) => (
