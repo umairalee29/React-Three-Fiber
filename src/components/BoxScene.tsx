@@ -1,4 +1,5 @@
 import { Canvas } from "@react-three/fiber";
+import { Lights } from "./Lights";
 
 export function BoxScene() {
   return (
@@ -13,9 +14,11 @@ export function BoxScene() {
       }}
     >
       <Canvas>
+        <Lights />
+
         <mesh rotation={[0.5, 0.7, 0]}>
           <boxGeometry args={[1, 1, 1]} />
-          <meshBasicMaterial color="orange" />
+          <meshStandardMaterial color="orange" />
         </mesh>
       </Canvas>
     </div>
