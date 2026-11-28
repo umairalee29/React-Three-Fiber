@@ -3,6 +3,7 @@ import { Lights } from "./Lights";
 import { OrbitControls } from "@react-three/drei";
 import { Floor } from "./Floor";
 import type { BoxColor } from "../color";
+import { ColorBox } from "./ColorBox";
 
 interface BoxSceneProps {
   color: BoxColor;
@@ -26,14 +27,15 @@ export function BoxScene({ color, isBig }: BoxSceneProps) {
 
         <Floor />
 
-        <mesh
+        {/* <mesh
           position={[0, isBig ? 0.75 : 0.5, 0]}
           scale={isBig ? 1.5 : 1}
           castShadow
         >
           <boxGeometry args={[1, 1, 1]} />
           <meshStandardMaterial color={color} />
-        </mesh>
+        </mesh> */}
+        <ColorBox color={color} isBig={isBig} />
 
         <mesh position={[1.5, 0.5, 0]} castShadow>
           <sphereGeometry args={[0.5, 32, 32]} />
