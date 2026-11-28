@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Lights } from "./Lights";
 import { OrbitControls } from "@react-three/drei";
@@ -6,13 +5,20 @@ import { Floor } from "./Floor";
 import type { BoxColor } from "../color";
 import { ColorBox } from "./ColorBox";
 
+export type BoxId = "left" | "middle" | "right";
 interface BoxSceneProps {
-  color: BoxColor;
+  boxColors: Record<BoxId, BoxColor>;
+  selectedId: BoxId | null;
   isBig: boolean;
+  onSelect: (id: BoxId | null) => void;
 }
 
-export function BoxScene({ color, isBig }: BoxSceneProps) {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+export function BoxScene({
+  boxColors,
+  selectedId,
+  isBig,
+  onSelect,
+}: BoxSceneProps) {
   return (
     <div
       style={{
@@ -28,32 +34,31 @@ export function BoxScene({ color, isBig }: BoxSceneProps) {
         shadows
         camera={{ position: [3, 2, 4], fov: 50 }}
         dpr={[1, 2]}
-        onPointerMissed={() => setSelectedId(null)}
+        onPointerMissed={() => onSelect(null)}
       >
         <Lights />
-
         <Floor />
 
         <ColorBox
           x={-1.5}
-          color={color}
+          color={boxColors.left}
           isBig={isBig}
           selected={selectedId === "left"}
-          onSelect={() => setSelectedId("left")}
+          onSelect={() => onSelect("left")}
         />
         <ColorBox
           x={0}
-          color={color}
+          color={boxColors.middle}
           isBig={isBig}
           selected={selectedId === "middle"}
-          onSelect={() => setSelectedId("middle")}
+          onSelect={() => onSelect("middle")}
         />
         <ColorBox
           x={1.5}
-          color={color}
+          color={boxColors.right}
           isBig={isBig}
           selected={selectedId === "right"}
-          onSelect={() => setSelectedId("right")}
+          onSelect={() => onSelect("right")}
         />
 
         <OrbitControls

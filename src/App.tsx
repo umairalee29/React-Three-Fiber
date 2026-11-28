@@ -4,7 +4,7 @@ import { InfoCard } from "./components/InfoCard";
 import { Panel } from "./components/Panel";
 import { ColorButton } from "./components/ColorButton";
 import { BOX_COLORS, type BoxColor } from "./color";
-import { BoxScene } from "./components/BoxScene";
+import { BoxScene, type BoxId } from "./components/BoxScene";
 
 interface LearnedTopic {
   id: string;
@@ -43,8 +43,19 @@ const TOPICS: LearnedTopic[] = [
 export default function App() {
   const lessonNumber = 1;
   const [clicks, setClicks] = useState(0);
-  const [color, setColor] = useState<BoxColor>("orange");
   const [isBig, setIsBig] = useState(false);
+
+  const [boxColors, setBoxColors] = useState<Record<BoxId, BoxColor>>({
+    left: "orange",
+    middle: "hotpink",
+    right: "royalblue",
+  });
+  const [selectedId, setSelectedId] = useState<BoxId | null>(null);
+
+  function changeSelectedColor(newColor: BoxColor) {
+    if (selectedId === null) return;
+    setBoxColors({ ...boxColors, [selectedId]: newColor });
+  }
 
   return (
     <>
@@ -62,14 +73,18 @@ export default function App() {
         >
           CLicked {clicks} times
         </button>
-        <p>Selected color: {color}</p>
+        <p>
+          {selectedId === null
+            ? "Click a box to select it"
+            : `Selected: ${selectedId} box (${boxColors[selectedId]})`}
+        </p>
 
         {BOX_COLORS.map((c) => (
           <ColorButton
             key={c}
             color={c}
-            selected={c === color}
-            onPick={setColor}
+            selected={selectedId !== null && boxColors[selectedId] === c}
+            onPick={changeSelectedColor}
           />
         ))}
 
@@ -77,7 +92,12 @@ export default function App() {
           {isBig ? "Smaller" : "Bigger"}
         </button>
 
-        <BoxScene color={color} isBig={isBig} />
+        <BoxScene
+          boxColors={boxColors}
+          selectedId={selectedId}
+          isBig={isBig}
+          onSelect={setSelectedId}
+        />
 
         <div style={{ marginTop: 24 }}>
           <Panel title="What I've learned">
