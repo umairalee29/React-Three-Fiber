@@ -1,8 +1,14 @@
+import type { BoxColor } from "../color";
 import { Canvas } from "@react-three/fiber";
 import { Lights } from "./Lights";
 import { OrbitControls } from "@react-three/drei";
 
-export function BoxScene() {
+interface BoxSceneProps {
+  color: BoxColor;
+  isBig: boolean;
+}
+
+export function BoxScene({ color, isBig }: BoxSceneProps) {
   return (
     <div
       style={{
@@ -17,9 +23,9 @@ export function BoxScene() {
       <Canvas camera={{ position: [3, 2, 4], fov: 50 }} dpr={[1, 2]}>
         <Lights />
 
-        <mesh>
+        <mesh scale={isBig ? 1.5 : 1}>
           <boxGeometry args={[1, 1, 1]} />
-          <meshStandardMaterial color="orange" />
+          <meshStandardMaterial color={color} />
         </mesh>
 
         <OrbitControls

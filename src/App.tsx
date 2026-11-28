@@ -44,6 +44,7 @@ export default function App() {
   const lessonNumber = 1;
   const [clicks, setClicks] = useState(0);
   const [color, setColor] = useState<BoxColor>("orange");
+  const [isBig, setIsBig] = useState(false);
 
   return (
     <>
@@ -61,15 +62,6 @@ export default function App() {
         >
           CLicked {clicks} times
         </button>
-        <div
-          style={{
-            width: 120,
-            height: 120,
-            borderRadius: 8,
-            background: color,
-            margin: "16px 0 8px",
-          }}
-        />
         <p>Selected color: {color}</p>
 
         {BOX_COLORS.map((c) => (
@@ -80,7 +72,13 @@ export default function App() {
             onPick={setColor}
           />
         ))}
-        <BoxScene />
+
+        <button onClick={() => setIsBig(!isBig)} style={{ marginLeft: 8 }}>
+          {isBig ? "Smaller" : "Bigger"}
+        </button>
+
+        <BoxScene color={color} isBig={isBig} />
+
         <div style={{ marginTop: 24 }}>
           <Panel title="What I've learned">
             {TOPICS.map((topic) => (
