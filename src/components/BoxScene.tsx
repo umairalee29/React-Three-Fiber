@@ -1,5 +1,6 @@
 import { Canvas } from "@react-three/fiber";
 import { Lights } from "./Lights";
+import { OrbitControls } from "@react-three/drei";
 
 export function BoxScene() {
   return (
@@ -13,13 +14,21 @@ export function BoxScene() {
         margin: "16px 0",
       }}
     >
-      <Canvas>
+      <Canvas camera={{ position: [3, 2, 4], fov: 50 }} dpr={[1, 2]}>
         <Lights />
 
-        <mesh rotation={[0.5, 0.7, 0]}>
+        <mesh>
           <boxGeometry args={[1, 1, 1]} />
           <meshStandardMaterial color="orange" />
         </mesh>
+
+        <OrbitControls
+          makeDefault
+          target0={[0, 0, 0]}
+          minDistance={2}
+          maxDistance={10}
+          maxPolarAngle={Math.PI / 2}
+        />
       </Canvas>
     </div>
   );
