@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Lights } from "./Lights";
 import { OrbitControls } from "@react-three/drei";
@@ -11,6 +12,7 @@ interface BoxSceneProps {
 }
 
 export function BoxScene({ color, isBig }: BoxSceneProps) {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   return (
     <div
       style={{
@@ -22,14 +24,37 @@ export function BoxScene({ color, isBig }: BoxSceneProps) {
         margin: "16px 0",
       }}
     >
-      <Canvas shadows camera={{ position: [3, 2, 4], fov: 50 }} dpr={[1, 2]}>
+      <Canvas
+        shadows
+        camera={{ position: [3, 2, 4], fov: 50 }}
+        dpr={[1, 2]}
+        onPointerMissed={() => setSelectedId(null)}
+      >
         <Lights />
 
         <Floor />
 
-        <ColorBox x={-1.5} color={color} isBig={isBig} />
-        <ColorBox x={0} color={color} isBig={isBig} />
-        <ColorBox x={1.5} color={color} isBig={isBig} />
+        <ColorBox
+          x={-1.5}
+          color={color}
+          isBig={isBig}
+          selected={selectedId === "left"}
+          onSelect={() => setSelectedId("left")}
+        />
+        <ColorBox
+          x={0}
+          color={color}
+          isBig={isBig}
+          selected={selectedId === "middle"}
+          onSelect={() => setSelectedId("middle")}
+        />
+        <ColorBox
+          x={1.5}
+          color={color}
+          isBig={isBig}
+          selected={selectedId === "right"}
+          onSelect={() => setSelectedId("right")}
+        />
 
         <OrbitControls
           makeDefault
