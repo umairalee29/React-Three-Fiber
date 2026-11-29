@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import type { BoxColor } from "../color";
 import { useCursor } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
+import type { Mesh } from "three";
 
 interface ColorBoxProps {
   x: number;
@@ -20,10 +21,12 @@ export function ColorBox({
 }: ColorBoxProps) {
   const [hovered, setHovered] = useState(false);
   useCursor(hovered);
+  const meshRef = useRef<Mesh>(null);
   const size = isBig ? 1.5 : 1;
 
   return (
     <mesh
+      ref={meshRef}
       position={[x, size / 2, 0]}
       scale={size}
       castShadow
@@ -33,6 +36,14 @@ export function ColorBox({
         event.stopPropagation();
         if (event.delta > 4) return;
         onSelect();
+
+        if (meshRef.current) {
+          meshRef.current.rotation.y += Math.PI / 4;
+          console.log(
+            "Box rotation y is now: ",
+            meshRef.current.rotation.y.toFixed(2),
+          );
+        }
       }}
     >
       <boxGeometry args={[1, 1, 1]} />
