@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { useCursor } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import type { ThreeEvent } from "@react-three/fiber";
-import type { Mesh } from "three";
+import { MathUtils, type Mesh } from "three";
 import type { BoxColor } from "../color";
 
 interface ColorBoxProps {
@@ -22,20 +22,29 @@ export function ColorBox({
 }: ColorBoxProps) {
   const [hovered, setHovered] = useState(false);
   useCursor(hovered);
+
   const meshRef = useRef<Mesh>(null);
+
   const size = isBig ? 1.5 : 1;
+  const targetScale = size * (hovered ? 1.15 : 1);
 
   useFrame((_state, delta) => {
-    if (selected && meshRef.current) {
-      meshRef.current.rotation.y += delta * 1;
+    const mesh = meshRef.current;
+    if (!mesh) return;
+
+    if (selected) {
+      mesh.rotation.y += delta * 1;
     }
+
+    const newScale = MathUtils.damp(mesh.scale.x, targetScale, 10, delta);
+    mesh.scale.setScalar(newScale);
+    mesh.position.y = newScale / 2;
   });
 
   return (
     <mesh
       ref={meshRef}
       position={[x, size / 2, 0]}
-      scale={size}
       castShadow
       onPointerOver={() => setHovered(true)}
       onPointerOut={() => setHovered(false)}
