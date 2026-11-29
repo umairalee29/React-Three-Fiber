@@ -1,8 +1,9 @@
 import { useState, useRef } from "react";
-import type { BoxColor } from "../color";
 import { useCursor } from "@react-three/drei";
+import { useFrame } from "@react-three/fiber";
 import type { ThreeEvent } from "@react-three/fiber";
 import type { Mesh } from "three";
+import type { BoxColor } from "../color";
 
 interface ColorBoxProps {
   x: number;
@@ -23,6 +24,12 @@ export function ColorBox({
   useCursor(hovered);
   const meshRef = useRef<Mesh>(null);
   const size = isBig ? 1.5 : 1;
+
+  useFrame((_state, delta) => {
+    if (selected && meshRef.current) {
+      meshRef.current.rotation.y += delta * 1;
+    }
+  });
 
   return (
     <mesh
